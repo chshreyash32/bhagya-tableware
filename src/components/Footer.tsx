@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
                   className="font-semibold text-forest hover:underline inline-flex items-center gap-1.5"
                 >
                   <ArrowRight className="w-3.5 h-3.5 text-forest" />
-                  <span>View All 25 Products</span>
+                  <span>View All Products</span>
                 </Link>
               </li>
             </ul>
@@ -82,16 +82,6 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/women-empowerment" className="hover:text-forest transition-colors">
                   Women Empowerment
-                </Link>
-              </li>
-              <li>
-                <Link to="/craftsmanship" className="hover:text-forest transition-colors">
-                  Craftsmanship
-                </Link>
-              </li>
-              <li>
-                <Link to="/gallery" className="hover:text-forest transition-colors">
-                  Business Gallery
                 </Link>
               </li>
               <li>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CATEGORIES } from '../data/categories';
+import { PRODUCTS } from '../data/products';
 
 interface CategoryNavigationProps {
   activeSlug?: string;
@@ -27,7 +28,7 @@ export const CategoryNavigation: React.FC<CategoryNavigationProps> = ({
             }`}
           >
             <span>All Products</span>
-            <span className="text-[10px] px-1.5 py-0.2 bg-black/10 rounded-full">25</span>
+            <span className="text-[10px] px-1.5 py-0.2 bg-black/10 rounded-full">{PRODUCTS.length}</span>
           </Link>
 
           {/* 5 Distinct Product Categories */}

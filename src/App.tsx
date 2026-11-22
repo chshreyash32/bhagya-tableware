@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MobileNavigation } from './components/MobileNavigation';
@@ -15,10 +15,6 @@ const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About
 const WomenEmpowerment = lazy(() =>
   import('./pages/WomenEmpowerment').then((m) => ({ default: m.WomenEmpowerment }))
 );
-const Craftsmanship = lazy(() =>
-  import('./pages/Craftsmanship').then((m) => ({ default: m.Craftsmanship }))
-);
-const Gallery = lazy(() => import('./pages/Gallery').then((m) => ({ default: m.Gallery })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
 
 const PageLoader: React.FC = () => (
@@ -53,8 +49,6 @@ const RouteMetaManager: React.FC = () => {
       '/products/raw-leaf': 'Raw Leaf (Loose, Daggara Kuttu, Duram Kuttu) | BHAGYA',
       '/about': 'About Us | BHAGYA Nature-Friendly Tableware — Nizamabad, Telangana',
       '/women-empowerment': 'Empowering Women. Preserving Nature. | BHAGYA',
-      '/craftsmanship': 'From Natural Leaves to Traditional Tableware | BHAGYA Craftsmanship',
-      '/gallery': 'Business & Product Gallery | BHAGYA Nature-Friendly Tableware',
       '/contact': 'Contact Us | BHAGYA Nature-Friendly Tableware — Nizamabad',
     };
 
@@ -100,8 +94,8 @@ export function App() {
               <Route path="/products/:productId" element={<ProductDetails />} />
               <Route path="/about" element={<About />} />
               <Route path="/women-empowerment" element={<WomenEmpowerment />} />
-              <Route path="/craftsmanship" element={<Craftsmanship />} />
-              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/craftsmanship" element={<Navigate to="/about" replace />} />
+              <Route path="/gallery" element={<Navigate to="/products" replace />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<Home />} />
             </Routes>

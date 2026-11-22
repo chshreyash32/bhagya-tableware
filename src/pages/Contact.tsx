@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Phone, MessageCircle, ExternalLink, Send, Leaf } from 'lucide-react';
+import { MapPin, Phone, MessageCircle, Send, Leaf } from 'lucide-react';
 import {
   PRODUCTS,
   PHONE_DISPLAY,
@@ -17,12 +17,6 @@ export const Contact: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
-
-  const mapsQuery = encodeURIComponent(
-    '6-21-9/2, Dubba, Nizamabad, Telangana, 503001, India'
-  );
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
-  const mapsEmbedUrl = `https://maps.google.com/maps?q=${mapsQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,15 +90,6 @@ export const Contact: React.FC = () => {
                     Telangana, 503001,<br />
                     India.
                   </address>
-                  <a
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-forest hover:underline mt-2"
-                  >
-                    <span>Open in Google Maps</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
                 </div>
               </div>
 
@@ -265,41 +250,6 @@ export const Contact: React.FC = () => {
                 </button>
               </form>
             </div>
-          </div>
-        </div>
-
-        {/* Google Maps Embed Section */}
-        <div className="mt-8 bg-white rounded-3xl border border-forest/10 overflow-hidden shadow-subtle">
-          <div className="p-4 sm:p-5 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 className="font-heading font-bold text-base sm:text-lg text-forest-dark">
-                Our Location — Dubba, Nizamabad
-              </h2>
-              <p className="text-xs text-stone-500">
-                6-21-9/2, Dubba, Nizamabad, Telangana, 503001, India
-              </p>
-            </div>
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-forest hover:underline shrink-0"
-            >
-              <span>Get Directions</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
-          <div className="w-full h-72 sm:h-96 bg-stone-100">
-            <iframe
-              title="BHAGYA Nature-Friendly Tableware Location Map"
-              src={mapsEmbedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
           </div>
         </div>
       </div>

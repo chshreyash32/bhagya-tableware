@@ -5,9 +5,10 @@ import { Product, buildWhatsAppLink } from '../data/products';
 
 interface ProductCardProps {
   product: Product;
+  compact?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = false }) => {
   const whatsappUrl = buildWhatsAppLink(product.name);
 
   return (
@@ -15,7 +16,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       {/* Product Image Area — Amazon-style clean white frame, object-fit: contain */}
       <Link
         to={`/products/${product.id}`}
-        className="relative block bg-white aspect-[4/3] sm:aspect-square p-2.5 sm:p-4 overflow-hidden border-b border-stone-100"
+        className={`relative block bg-white overflow-hidden border-b border-stone-100 ${
+          compact
+            ? 'h-48 sm:h-52 md:h-48 lg:h-52 p-3 flex items-center justify-center'
+            : 'aspect-[4/3] sm:aspect-square p-2.5 sm:p-4'
+        }`}
       >
         <img
           src={product.thumbnail}
@@ -26,7 +31,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Size Pill Badge */}
         <span className="absolute top-2 left-2 bg-forest/90 backdrop-blur-xs text-white text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full shadow-xs">
-          {product.size}
+          {product.availableSizes ? 'All Sizes (4", 6")' : product.size}
         </span>
 
         {/* Stitching Badge (if applicable) */}
@@ -64,6 +69,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <p className="text-[11px] sm:text-xs text-stone-600 mt-1 line-clamp-2 leading-relaxed">
             {product.specification}
           </p>
+
+          {/* Multi-size Badges (if applicable) */}
+          {product.availableSizes && product.availableSizes.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1">
+              {product.availableSizes.map((sz) => (
+                <span
+                  key={sz}
+                  className="inline-block bg-forest/8 border border-forest/15 text-forest-dark text-[9px] sm:text-[10px] font-semibold px-2 py-0.5 rounded-md"
+                >
+                  {sz}
+                </span>
+              ))}
+            </div>
+          )}
 
           {/* Raw Leaf Notice (only for raw leaf category) */}
           {product.isRawLeaf && (

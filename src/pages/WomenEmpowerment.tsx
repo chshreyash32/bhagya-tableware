@@ -34,12 +34,20 @@ export const WomenEmpowerment: React.FC = () => {
       alt: 'Artisan woman hand-stitching broad leaves with natural splints',
     },
     {
-      title: 'Skilled Machine Stitching & Shaping',
+      title: 'Skilled Machine Stitching',
       subtitle: 'Bridging Heritage Craft with Modern Precision',
       description:
-        'Alongside traditional hand-stitching, women artisans skillfully operate sewing machines and heated hydraulic plate presses — crafting uniform buff plates, sitting plates, and pressed leaf bowls ready for modern events and banquets.',
+        'Alongside traditional hand-stitching, women artisans skillfully operate sewing machines to stitch natural leaves together, creating strong and durable leaf plates. This process combines traditional craftsmanship with modern techniques to produce high-quality eco-friendly tableware.',
       image: '/leaf-opt/hq720.webp',
       alt: 'Woman artisan machine-stitching natural broad leaf plate',
+    },
+    {
+      title: 'Precision Shaping & Finishing',
+      subtitle: 'Uniform Size & Beautiful Finish',
+      description:
+        'After stitching, the leaf plates are carefully shaped and pressed to achieve a uniform size and smooth finish. This process transforms stitched natural leaves into beautifully finished plates and bowls, ready for serving food at weddings, celebrations, temples, and other occasions.',
+      image: '/leaf/shaping.avif',
+      alt: 'Artisan precision shaping and heated pressing of finished natural leaf plates',
     },
     {
       title: 'Careful Bundling & Preparation',
@@ -90,11 +98,11 @@ export const WomenEmpowerment: React.FC = () => {
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
                 <div
-                  className={`lg:col-span-6 ${
+                  className={`lg:col-span-6 order-2 ${
                     isReversed ? 'lg:order-2' : 'lg:order-1'
                   } h-full`}
                 >
-                  <div className="aspect-[4/3] lg:aspect-auto lg:h-full w-full overflow-hidden bg-stone-100">
+                  <div className="aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full w-full overflow-hidden bg-stone-100 flex items-center justify-center">
                     <img
                       src={story.image}
                       alt={story.alt}
@@ -105,7 +113,7 @@ export const WomenEmpowerment: React.FC = () => {
                 </div>
 
                 <div
-                  className={`lg:col-span-6 p-6 sm:p-8 md:p-10 space-y-3 ${
+                  className={`lg:col-span-6 p-6 sm:p-8 md:p-10 space-y-3 order-1 ${
                     isReversed ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
@@ -175,10 +183,10 @@ export const WomenEmpowerment: React.FC = () => {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/craftsmanship"
+              to="/about"
               className="inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors"
             >
-              <span>See How Plates Are Made</span>
+              <span>Our Heritage & Story</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a

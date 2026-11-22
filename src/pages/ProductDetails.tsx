@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   ChevronRight,
+  ChevronLeft,
   MessageCircle,
   Phone,
   CheckCircle2,
@@ -17,18 +18,50 @@ import { ImageModal } from '../components/ImageModal';
 export const ProductDetails: React.FC = () => {
   const { productId } = useParams<{ productId: string }>();
 
-  const product = useMemo(
-    () => PRODUCTS.find((p) => p.id === productId),
-    [productId]
-  );
+  const product = useMemo(() => {
+    // Backward compatibility for merged Cups & Bowls products
+    if (
+      productId === '4-inch-small-cups' ||
+      productId === '6-inch-big-cups' ||
+      productId === '6-inch-big-bowl'
+    ) {
+      return PRODUCTS.find((p) => p.id === 'natural-leaf-cups-and-bowls-all-sizes');
+    }
+    return PRODUCTS.find((p) => p.id === productId);
+  }, [productId]);
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [selectedSize, setSelectedSize] = useState<string>('');
 
   useEffect(() => {
     setActiveImageIndex(0);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [productId]);
+
+    if (product?.availableSizes && product.availableSizes.length > 0) {
+      if (productId === '4-inch-small-cups') {
+        setSelectedSize('4 Inch Small Cups');
+      } else if (productId === '6-inch-big-cups') {
+        setSelectedSize('6 Inch Big Cups');
+      } else if (productId === '6-inch-big-bowl') {
+        setSelectedSize('6 Inch Big Bowl');
+        setActiveImageIndex(1); // Show bowl photo in gallery
+      } else {
+        setSelectedSize(product.availableSizes[0]);
+      }
+    } else {
+      setSelectedSize('');
+    }
+  }, [productId, product]);
+
+  const handleSelectSize = (sz: string) => {
+    setSelectedSize(sz);
+    if (sz.toLowerCase().includes('bowl') && product?.gallery && product.gallery.length > 1) {
+      setActiveImageIndex(1); // Automatically switch to bowl image in gallery
+    } else {
+      setActiveImageIndex(0); // Switch to cup image
+    }
+  };
 
   if (!product) {
     return (
@@ -58,8 +91,8 @@ export const ProductDetails: React.FC = () => {
 
   const lightboxItems = galleryImages.map((src, idx) => ({
     src,
-    alt: `${product.name} - View ${idx + 1}`,
-    caption: `${product.name} (${product.size}) — ${product.specification}`,
+    alt: `${product.name} - Image ${idx + 1}`,
+    caption: `${product.name} (${selectedSize || product.size})`,
     category: product.categoryName,
   }));
 
@@ -92,7 +125,7 @@ export const ProductDetails: React.FC = () => {
             {/* Left Column: Image Gallery */}
             <div className="lg:col-span-6 space-y-3">
               {/* Primary Image Box */}
-              <div className="relative bg-white rounded-2xl border border-stone-200/80 aspect-[4/3] sm:aspect-square flex items-center justify-center p-4 overflow-hidden group">
+              <div className="relative bg-white rounded-2xl border border-stone-200/80 aspect-[4/3] sm:aspect-square flex items-center justify-center p-3 sm:p-5 overflow-hidden group">
                 <img
                   src={currentImage}
                   alt={`${product.name} - BHAGYA Nature-Friendly Tableware`}
@@ -100,43 +133,77 @@ export const ProductDetails: React.FC = () => {
                   onClick={() => setLightboxOpen(true)}
                 />
 
+                {/* Left/Right Quick Switch Arrows for Touch and Desktop */}
+                {galleryImages.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveImageIndex((prev) => (prev === 0 ? galleryImages.length - 1 : prev - 1));
+                      }}
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white text-forest-dark shadow-sm border border-forest/15 flex items-center justify-center transition-all opacity-85 hover:opacity-100 active:scale-95 z-10"
+                      aria-label="Previous image"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveImageIndex((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1));
+                      }}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white text-forest-dark shadow-sm border border-forest/15 flex items-center justify-center transition-all opacity-85 hover:opacity-100 active:scale-95 z-10"
+                      aria-label="Next image"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </>
+                )}
+
+                {/* Zoom Button */}
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-forest-dark/80 hover:bg-forest-dark text-white text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur-xs transition-colors"
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-forest-dark/85 hover:bg-forest-dark text-white text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur-xs transition-colors shadow-xs"
                   aria-label="View full screen"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                   <span>Zoom</span>
                 </button>
 
+                {/* Size Badge */}
                 <span className="absolute top-3 left-3 bg-forest text-white text-xs font-bold px-3 py-1 rounded-full shadow-xs">
-                  {product.size}
+                  {selectedSize || product.size}
                 </span>
               </div>
 
-              {/* Thumbnail Strip */}
+              {/* Thumbnail Selector */}
               {galleryImages.length > 1 && (
-                <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
-                  {galleryImages.map((imgSrc, index) => (
-                    <button
-                      key={`${imgSrc}-${index}`}
-                      type="button"
-                      onClick={() => setActiveImageIndex(index)}
-                      className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 p-1 bg-white shrink-0 overflow-hidden transition-all ${
-                        activeImageIndex === index
-                          ? 'border-forest shadow-xs scale-[1.02]'
-                          : 'border-stone-200 hover:border-forest/40 opacity-80 hover:opacity-100'
-                      }`}
-                    >
-                      <img
-                        src={imgSrc}
-                        alt={`${product.name} thumbnail ${index + 1}`}
-                        className="w-full h-full object-contain"
-                        loading="lazy"
-                      />
-                    </button>
-                  ))}
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
+                  {galleryImages.map((imgSrc, index) => {
+                    const isSelected = activeImageIndex === index;
+                    return (
+                      <button
+                        key={`${imgSrc}-${index}`}
+                        type="button"
+                        onClick={() => setActiveImageIndex(index)}
+                        className={`relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 shrink-0 rounded-xl overflow-hidden bg-white p-1 border-2 transition-all cursor-pointer ${
+                          isSelected
+                            ? 'border-forest ring-2 ring-forest/20 shadow-xs'
+                            : 'border-stone-200 hover:border-forest/40 opacity-70 hover:opacity-100'
+                        }`}
+                        aria-label={`View image ${index + 1}`}
+                      >
+                        <img
+                          src={imgSrc}
+                          alt={`${product.name} ${index + 1}`}
+                          className="w-full h-full object-contain"
+                          loading="lazy"
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -168,7 +235,7 @@ export const ProductDetails: React.FC = () => {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
                       Size / Unit
                     </span>
-                    <span className="text-sm font-bold text-forest-dark">{product.size}</span>
+                    <span className="text-sm font-bold text-forest-dark">{selectedSize || product.size}</span>
                   </div>
 
                   {product.stitchingType && (
@@ -197,6 +264,43 @@ export const ProductDetails: React.FC = () => {
                     <p className="font-semibold">
                       Availability and rates may vary. Please contact us for current details.
                     </p>
+                  </div>
+                )}
+
+                {/* Available Sizes Selector */}
+                {product.availableSizes && product.availableSizes.length > 0 && (
+                  <div className="bg-white border border-forest/15 rounded-2xl p-3.5 sm:p-4 space-y-2.5 shadow-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-forest-dark">
+                        Select Required Size / Type:
+                      </span>
+                      <span className="text-[11px] font-semibold text-leaf bg-leaf/10 px-2.5 py-0.5 rounded-full">
+                        {product.availableSizes.length} Sizes
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {product.availableSizes.map((sz) => {
+                        const isSelected = selectedSize === sz;
+                        return (
+                          <button
+                            key={sz}
+                            type="button"
+                            onClick={() => handleSelectSize(sz)}
+                            className={`flex items-center justify-between p-3 rounded-xl border text-xs sm:text-sm font-bold transition-all text-left ${
+                              isSelected
+                                ? 'bg-forest text-white border-forest shadow-xs'
+                                : 'bg-stone-50/80 hover:bg-forest/5 text-forest-dark border-stone-200 hover:border-forest/30'
+                            }`}
+                          >
+                            <span>{sz}</span>
+                            {isSelected && (
+                              <CheckCircle2 className="w-4 h-4 text-white shrink-0 ml-1.5" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
 
@@ -235,13 +339,16 @@ export const ProductDetails: React.FC = () => {
 
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <a
-                    href={buildWhatsAppLink(product.name)}
+                    href={buildWhatsAppLink(product.name, selectedSize)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-xl shadow-sm transition-all text-sm sm:text-base"
                   >
                     <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-                    <span>Enquire on WhatsApp</span>
+                    <span>
+                      Enquire on WhatsApp
+                      {selectedSize ? ` (${selectedSize})` : ''}
+                    </span>
                   </a>
 
                   <a

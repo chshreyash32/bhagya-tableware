@@ -47,6 +47,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       const desc = product.description.toLowerCase();
       const stitch = (product.stitchingType || '').toLowerCase();
       const size = product.size.toLowerCase();
+      const availableSizesStr = (product.availableSizes || []).join(' ').toLowerCase();
 
       // Check standard keywords
       if (
@@ -55,13 +56,19 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         spec.includes(q) ||
         desc.includes(q) ||
         stitch.includes(q) ||
-        size.includes(q)
+        size.includes(q) ||
+        availableSizesStr.includes(q)
       ) {
         return true;
       }
 
       // Check numeric size search e.g. "12", "14", "16"
-      if (numericMatch && (size.includes(numericMatch) || name.includes(numericMatch))) {
+      if (
+        numericMatch &&
+        (size.includes(numericMatch) ||
+          name.includes(numericMatch) ||
+          availableSizesStr.includes(numericMatch))
+      ) {
         return true;
       }
 

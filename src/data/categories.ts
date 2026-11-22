@@ -52,7 +52,7 @@ export const CATEGORIES: Category[] = [
       'Traditional pressed leaf cups and bowls (Dhonas). 100% natural, leak-resistant, and ideal for temple prasad, liquid gravies, snacks, rasam, and wedding delicacies.',
     image: '/leaf-opt/sri-2651.webp',
     thumbnail: '/leaf-opt/sri-2651-thumb.webp',
-    itemCount: 3,
+    itemCount: 1,
   },
   {
     id: 'raw-leaf',

@@ -88,7 +88,7 @@ export const Products: React.FC<ProductsPageProps> = ({ categorySlug }) => {
               <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed max-w-2xl">
                 {activeCategory
                   ? activeCategory.description
-                  : 'Explore all 25 traditional biodegradable Indian leaf plates (Vistarakulu), brown & white board buff plates, sitting plates, cups, bowls, and raw forest leaves. Select any product for direct WhatsApp enquiry.'}
+                  : 'Explore our complete collection of traditional biodegradable Indian leaf plates (Vistarakulu), brown & white board buff plates, sitting plates, cups, bowls, and raw forest leaves. Select any product for direct WhatsApp enquiry.'}
               </p>
             </div>
             <div className="md:col-span-4 flex justify-center md:justify-end">

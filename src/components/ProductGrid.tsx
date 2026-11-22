@@ -21,7 +21,11 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products, className = 
 
   return (
     <div
-      className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5 ${className}`}
+      className={`grid gap-2.5 sm:gap-4 md:gap-5 ${
+        products.length === 1
+          ? 'grid-cols-1 max-w-xs sm:max-w-sm'
+          : 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+      } ${className}`}
     >
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />

@@ -14,9 +14,7 @@ export const Header: React.FC = () => {
     { label: 'Home', path: '/' },
     { label: 'All Products', path: '/products' },
     { label: 'Women Empowerment', path: '/women-empowerment' },
-    { label: 'Craftsmanship', path: '/craftsmanship' },
     { label: 'About Us', path: '/about' },
-    { label: 'Gallery', path: '/gallery' },
     { label: 'Contact', path: '/contact' },
   ];
 

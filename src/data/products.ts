@@ -4,6 +4,7 @@ export interface Product {
   categorySlug: string;
   categoryName: string;
   size: string;
+  availableSizes?: string[];
   specification: string;
   stitchingType?: 'Pulla Kuttu' | 'Machine Stitching' | 'Pressed' | 'Hand-Stitched' | 'Natural Raw';
   description: string;
@@ -20,10 +21,14 @@ export const WHATSAPP_NUMBER = '919010801143';
 export const PHONE_DISPLAY = '9010801143';
 export const WHATSAPP_DISPLAY = '+91 9010801143';
 
-export function buildWhatsAppLink(productName?: string): string {
-  const text = productName
-    ? `Hello BHAGYA Nature-Friendly Tableware,\n\nI am interested in the ${productName}.\n\nPlease share the product details, availability and quotation.\n\nThank you.`
-    : `Hello BHAGYA Nature-Friendly Tableware,\n\nI would like to enquire about your traditional biodegradable leaf plates and tableware catalogue.\n\nThank you.`;
+export function buildWhatsAppLink(productName?: string, selectedSize?: string): string {
+  let text = '';
+  if (productName) {
+    const sizePart = selectedSize ? ` (Selected Size: ${selectedSize})` : '';
+    text = `Hello BHAGYA Nature-Friendly Tableware,\n\nI am interested in the ${productName}${sizePart}.\n\nPlease share the product details, availability and quotation.\n\nThank you.`;
+  } else {
+    text = `Hello BHAGYA Nature-Friendly Tableware,\n\nI would like to enquire about your traditional biodegradable leaf plates and tableware catalogue.\n\nThank you.`;
+  }
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
@@ -54,9 +59,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/8-inch-thumb.webp',
     gallery: [
       '/leaf-opt/8-inch.webp',
-      '/leaf-opt/sri-2639.webp',
       '/leaf-opt/sri-2641.webp',
-      '/leaf-opt/sri-2647.webp',
     ],
     featuredOnHome: true,
   },
@@ -80,8 +83,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/10-inch-buff-thumb.webp',
     gallery: [
       '/leaf-opt/10-inch-buff.webp',
-      '/leaf-opt/sri-2626.webp',
-      '/leaf-opt/sri-2639.webp',
       '/leaf-opt/sri-2641.webp',
     ],
     featuredOnHome: true,
@@ -106,8 +107,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/11-inch-buff-thumb.webp',
     gallery: [
       '/leaf-opt/11-inch-buff.webp',
-      '/leaf-opt/sri-2639.webp',
-      '/leaf-opt/sri-2647.webp',
+      '/leaf-opt/sri-2641.webp',
     ],
     featuredOnHome: false,
   },
@@ -131,9 +131,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/12-inch-buff-thumb.webp',
     gallery: [
       '/leaf-opt/12-inch-buff.webp',
-      '/leaf-opt/sri-2639.webp',
       '/leaf-opt/sri-2641.webp',
-      '/leaf-opt/sri-2647.webp',
     ],
     featuredOnHome: true,
   },
@@ -157,9 +155,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/12-inch-buff-thumb.webp',
     gallery: [
       '/leaf-opt/12-inch-buff.webp',
-      '/leaf-opt/hq720.webp',
-      '/leaf-opt/sri-2645.webp',
-      '/leaf-opt/sri-2647.webp',
+      '/leaf-opt/sri-2641.webp',
     ],
     featuredOnHome: false,
   },
@@ -183,9 +179,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/14-inch-buff-thumb.webp',
     gallery: [
       '/leaf-opt/14-inch-buff.webp',
-      '/leaf-opt/16-inch-buff.webp',
-      '/leaf-opt/sri-2639.webp',
-      '/leaf-opt/sri-2647.webp',
+      '/leaf-opt/sri-2641.webp',
     ],
     featuredOnHome: false,
   },
@@ -209,9 +203,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/14-inch-buff-thumb.webp',
     gallery: [
       '/leaf-opt/14-inch-buff.webp',
-      '/leaf-opt/hq720.webp',
-      '/leaf-opt/sri-2644.webp',
-      '/leaf-opt/sri-2647.webp',
+      '/leaf-opt/sri-2641.webp',
     ],
     featuredOnHome: false,
   },
@@ -220,15 +212,15 @@ export const PRODUCTS: Product[] = [
   // CATEGORY 2: WHITE BOARD PLATES (4 items)
   // ==========================================
   {
-    id: '13-inch-white-buff',
-    name: '13 Inch White Buff',
+    id: '12-inch-white-buff',
+    name: '12 Inch White Buff',
     categorySlug: 'white-board-plates',
     categoryName: 'White Board Plates',
-    size: '13 Inch',
+    size: '12 Inch',
     specification: 'Natural Leaf with Premium White Board Backing',
     stitchingType: 'Pressed',
     description:
-      'Refined 13 Inch natural leaf buff plate finished with crisp white board backing. Combines traditional biodegradable leaf dining with a clean, polished presentation.',
+      'Refined 12 Inch natural leaf buff plate finished with crisp white board backing. Combines traditional biodegradable leaf dining with a clean, polished presentation.',
     features: [
       'Crisp white paper-board backing for premium appearance',
       'Natural broad leaf top layer with earthy green tones',
@@ -239,8 +231,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/12-inch-white-buff-thumb.webp',
     gallery: [
       '/leaf-opt/12-inch-white-buff.webp',
-      '/leaf-opt/sri-2641.webp',
-      '/leaf-opt/sri-2647.webp',
+      '/leaf-opt/sri-2649.webp',
     ],
     featuredOnHome: true,
   },
@@ -264,8 +255,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/14-inch-white-buff-thumb.webp',
     gallery: [
       '/leaf-opt/14-inch-white-buff.webp',
-      '/leaf-opt/sri-2639.webp',
-      '/leaf-opt/sri-2641.webp',
+      '/leaf-opt/sri-2649.webp',
     ],
     featuredOnHome: true,
   },
@@ -289,8 +279,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/16-inch-white-buff-thumb.webp',
     gallery: [
       '/leaf-opt/16-inch-white-buff.webp',
-      '/leaf-opt/sri-2641.webp',
-      '/leaf-opt/sri-2647.webp',
+      '/leaf-opt/sri-2649.webp',
     ],
     featuredOnHome: true,
   },
@@ -314,8 +303,7 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/18-inch-white-buff-thumb.webp',
     gallery: [
       '/leaf-opt/18-inch-white-buff.webp',
-      '/leaf-opt/sri-2639.webp',
-      '/leaf-opt/sri-2647.webp',
+      '/leaf-opt/sri-2649.webp',
     ],
     featuredOnHome: false,
   },
@@ -344,7 +332,6 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/leaf-opt/12-inch-buff.webp',
       '/leaf-opt/sri-2645.webp',
-      '/leaf-opt/sri-2649.webp',
     ],
     featuredOnHome: false,
   },
@@ -369,7 +356,6 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/leaf-opt/14-inch-sitting.webp',
       '/leaf-opt/siali-leaves-emerge-as-alternative-to-plastic-750x375.webp',
-      '/leaf-opt/sri-2645.webp',
     ],
     featuredOnHome: true,
   },
@@ -394,7 +380,6 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/leaf-opt/14-inch-sitting.webp',
       '/leaf-opt/hq720.webp',
-      '/leaf-opt/sri-2645.webp',
     ],
     featuredOnHome: false,
   },
@@ -419,7 +404,6 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/leaf-opt/14-inch-sitting.webp',
       '/leaf-opt/story-photos-default-21.webp',
-      '/leaf-opt/sri-2645.webp',
     ],
     featuredOnHome: false,
   },
@@ -444,7 +428,6 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/leaf-opt/16-inch-sitting.webp',
       '/leaf-opt/siali-leaves-emerge-as-alternative-to-plastic-750x375.webp',
-      '/leaf-opt/sri-2645.webp',
     ],
     featuredOnHome: true,
   },
@@ -468,7 +451,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/16-inch-drm-thumb.webp',
     gallery: [
       '/leaf-opt/16-inch-drm.webp',
-      '/leaf-opt/16-inch-buff.webp',
       '/leaf-opt/hq720.webp',
     ],
     featuredOnHome: true,
@@ -494,85 +476,40 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/leaf-opt/18-inch-buff-drm.webp',
       '/leaf-opt/sri-2639.webp',
-      '/leaf-opt/sri-2647.webp',
     ],
     featuredOnHome: false,
   },
 
   // ==========================================
-  // CATEGORY 4: CUPS AND BOWLS (3 items)
+  // CATEGORY 4: CUPS AND BOWLS (1 combined item - all sizes)
   // ==========================================
   {
-    id: '4-inch-small-cups',
-    name: '4 Inch Small Cups',
+    id: 'natural-leaf-cups-and-bowls-all-sizes',
+    name: 'Natural Leaf Cups & Bowls – All Sizes',
     categorySlug: 'cups-and-bowls',
     categoryName: 'Cups & Bowls',
-    size: '4 Inch',
-    specification: 'Pressed Natural Leaf Cup (Small Dhona)',
+    size: 'All Sizes Available (4", 6")',
+    availableSizes: [
+      '4 Inch Small Cups',
+      '6 Inch Big Cups',
+      '6 Inch Big Bowl',
+    ],
+    specification: 'Pressed Natural Leaf Cups & Deep Bowls (Dhonas)',
     stitchingType: 'Pressed',
     description:
-      'Compact 4 Inch natural pressed leaf cups (Dhonas). Perfect for serving chutneys, dal, payasam, sweets, temple prasad, and street-food snacks with eco-friendly elegance.',
+      'Premium eco-friendly natural leaf cups and bowls, available in multiple sizes for serving prasadam, curries, snacks, desserts, and traditional meals.',
     features: [
+      'Available in 4" Small Cups, 6" Big Cups, and 6" Deep Bowls',
       'Leak-resistant die-pressed natural leaf construction',
-      'Ideal size for prasad, chutneys, curries, and sweets',
-      'Holds hot and liquid dishes cleanly',
-      '100% compostable and plastic-free',
+      'Ideal for temple prasadam, curries, snacks, desserts, and traditional meals',
+      'Holds hot and liquid dishes cleanly without seepage',
+      '100% compostable, hygienic, and chemical-free',
     ],
     image: '/leaf-opt/sri-2651.webp',
     thumbnail: '/leaf-opt/sri-2651-thumb.webp',
     gallery: [
       '/leaf-opt/sri-2651.webp',
       '/leaf-opt/sri-2650.webp',
-      '/leaf-opt/sri-2644.webp',
-    ],
-    featuredOnHome: true,
-  },
-  {
-    id: '6-inch-big-cups',
-    name: '6 Inch Big Cups',
-    categorySlug: 'cups-and-bowls',
-    categoryName: 'Cups & Bowls',
-    size: '6 Inch',
-    specification: 'Pressed Natural Leaf Big Cup (Large Dhona)',
-    stitchingType: 'Pressed',
-    description:
-      'Generous 6 Inch pressed natural leaf cups designed for serving chaat, pani puri, curries, pongal, pulihora, and generous prasad portions without leaking or softening.',
-    features: [
-      'Wide 6 Inch cup format for snacks and hearty portions',
-      'Sturdy multi-layer pressed construction',
-      'Natural leaf aroma enhances hot dishes',
-      'Available in bulk packs for caterers and temples',
-    ],
-    image: '/leaf-opt/sri-2651.webp',
-    thumbnail: '/leaf-opt/sri-2651-thumb.webp',
-    gallery: [
-      '/leaf-opt/sri-2651.webp',
-      '/leaf-opt/sri-2650.webp',
-    ],
-    featuredOnHome: true,
-  },
-  {
-    id: '6-inch-big-bowl',
-    name: '6 Inch Big Bowl',
-    categorySlug: 'cups-and-bowls',
-    categoryName: 'Cups & Bowls',
-    size: '6 Inch',
-    specification: 'Deep Pressed Natural Leaf Serving Bowl',
-    stitchingType: 'Pressed',
-    description:
-      'Deep 6 Inch natural leaf bowl pressed for superior depth and liquid capacity. Ideal for sambar, rasam, biryani, curd rice, kheer, and festive servings.',
-    features: [
-      'Deep bowl contour engineered for liquid & semi-liquid foods',
-      'Reinforced base prevents tipping or seepage',
-      'Clean molded edges for comfortable holding',
-      'Completely biodegradable after use',
-    ],
-    image: '/leaf-opt/sri-2650.webp',
-    thumbnail: '/leaf-opt/sri-2650-thumb.webp',
-    gallery: [
-      '/leaf-opt/sri-2650.webp',
-      '/leaf-opt/sri-2651.webp',
-      '/leaf-opt/sri-2644.webp',
     ],
     featuredOnHome: true,
   },
@@ -596,11 +533,13 @@ export const PRODUCTS: Product[] = [
       'Cleaned and stored to stay free from moisture damage',
       'Suitable for plate-making units and traditional use',
     ],
-    image: '/leaf-opt/xhkqrkmsdfpoluteo9go.webp',
-    thumbnail: '/leaf-opt/xhkqrkmsdfpoluteo9go-thumb.webp',
+    image: '/leaf-opt/aesa-blog-204-1pic-edited-990x611.webp',
+    thumbnail: '/leaf-opt/aesa-blog-204-1pic-edited-990x611-thumb.webp',
     gallery: [
-      '/leaf-opt/xhkqrkmsdfpoluteo9go.webp',
       '/leaf-opt/aesa-blog-204-1pic-edited-990x611.webp',
+      '/leaf-opt/2nd-image-of-loose-leaf.webp',
+      '/leaf-opt/3rd-image-of-loose-leaf.webp',
+      '/leaf-opt/4th-image-of-loose-leaf.webp',
     ],
     isRawLeaf: true,
     notice: RAW_LEAF_NOTICE,
@@ -622,11 +561,11 @@ export const PRODUCTS: Product[] = [
       'Bundled cleanly for safe storage and transport',
       'Handcrafted by skilled women leaf-stitchers',
     ],
-    image: '/leaf-opt/siali-leaf-plates.webp',
-    thumbnail: '/leaf-opt/siali-leaf-plates-thumb.webp',
+    image: '/leaf-opt/daggara-kuttu-1st-image.webp',
+    thumbnail: '/leaf-opt/daggara-kuttu-1st-image-thumb.webp',
     gallery: [
-      '/leaf-opt/siali-leaf-plates.webp',
-      '/leaf-opt/story-photos-default-21.webp',
+      '/leaf-opt/daggara-kuttu-1st-image.webp',
+      '/leaf-opt/daggara-kuttu-2nd-image.webp',
     ],
     isRawLeaf: true,
     notice: RAW_LEAF_NOTICE,
@@ -648,11 +587,12 @@ export const PRODUCTS: Product[] = [
       'Ideal raw material for buff plates and premium sitting plates',
       'Sourced responsibly through traditional artisan networks',
     ],
-    image: '/leaf-opt/siali-leaves-emerge-as-alternative-to-plastic-750x375.webp',
-    thumbnail: '/leaf-opt/siali-leaves-emerge-as-alternative-to-plastic-750x375-thumb.webp',
+    image: '/leaf-opt/daggara-kuttu-sheet-1st.webp',
+    thumbnail: '/leaf-opt/daggara-kuttu-sheet-1st-thumb.webp',
     gallery: [
-      '/leaf-opt/siali-leaves-emerge-as-alternative-to-plastic-750x375.webp',
+      '/leaf-opt/daggara-kuttu-sheet-1st.webp',
       '/leaf-opt/siali-leaf-plates.webp',
+      '/leaf-opt/siali-leaves-emerge-as-alternative-to-plastic-750x375.webp',
     ],
     isRawLeaf: true,
     notice: RAW_LEAF_NOTICE,
@@ -674,10 +614,10 @@ export const PRODUCTS: Product[] = [
       'Neatly stacked and tied in protective bundles',
       'Seasonal forest harvest availability',
     ],
-    image: '/leaf-opt/story-photos-default-21.webp',
-    thumbnail: '/leaf-opt/story-photos-default-21-thumb.webp',
+    image: '/leaf-opt/duram-kuttu-1st-image.webp',
+    thumbnail: '/leaf-opt/duram-kuttu-1st-image-thumb.webp',
     gallery: [
-      '/leaf-opt/story-photos-default-21.webp',
+      '/leaf-opt/duram-kuttu-1st-image.webp',
       '/leaf-opt/siali-leaf-plates.webp',
     ],
     isRawLeaf: true,

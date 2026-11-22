@@ -8,7 +8,7 @@ export const MobileNavigation: React.FC = () => {
 
   const isHome = location.pathname === '/';
   const isProducts = location.pathname.startsWith('/products');
-  const isAbout = location.pathname === '/about' || location.pathname === '/women-empowerment' || location.pathname === '/craftsmanship';
+  const isAbout = location.pathname === '/about' || location.pathname === '/women-empowerment';
 
   return (
     <nav
