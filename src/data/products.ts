@@ -533,9 +533,10 @@ export const PRODUCTS: Product[] = [
       'Cleaned and stored to stay free from moisture damage',
       'Suitable for plate-making units and traditional use',
     ],
-    image: '/leaf-opt/aesa-blog-204-1pic-edited-990x611.webp',
-    thumbnail: '/leaf-opt/aesa-blog-204-1pic-edited-990x611-thumb.webp',
+    image: '/leaf-opt/loose-leaf-1st-image-main-image.webp',
+    thumbnail: '/leaf-opt/loose-leaf-1st-image-main-image-thumb.webp',
     gallery: [
+      '/leaf-opt/loose-leaf-1st-image-main-image.webp',
       '/leaf-opt/aesa-blog-204-1pic-edited-990x611.webp',
       '/leaf-opt/2nd-image-of-loose-leaf.webp',
       '/leaf-opt/3rd-image-of-loose-leaf.webp',

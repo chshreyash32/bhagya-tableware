@@ -72,7 +72,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         return true;
       }
 
-      // Traditional synonyms: "vistaraku", "vistarakulu", "buff", "sitting"
+      // Internal search aliases: "vistaraku", "vistarakulu", "vistrakulu", "leaf", "plate"
       if (
         (q.includes('vist') || q.includes('leaf') || q.includes('plate')) &&
         (product.categorySlug === 'sitting-plates' || product.categorySlug === 'brown-board-plates')

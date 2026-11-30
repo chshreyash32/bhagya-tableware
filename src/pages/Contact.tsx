@@ -69,7 +69,7 @@ export const Contact: React.FC = () => {
                   <h2 className="font-heading font-extrabold text-lg text-forest-dark leading-tight">
                     BHAGYA
                   </h2>
-                  <p className="text-xs font-semibold text-leaf uppercase tracking-wider">
+                  <p className="text-xs font-semibold text-leaf-dark uppercase tracking-wider">
                     Nature-Friendly Tableware
                   </p>
                 </div>
@@ -125,7 +125,7 @@ export const Contact: React.FC = () => {
                     href={buildWhatsAppLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-base font-bold text-[#1ca850] hover:underline mt-0.5"
+                    className="block text-base font-bold text-forest hover:underline mt-0.5"
                   >
                     {WHATSAPP_DISPLAY}
                   </a>

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface LightboxItem {
@@ -22,6 +22,11 @@ export const ImageModal: React.FC<ImageModalProps> = ({
   onNavigate,
 }) => {
   const current = items[currentIndex];
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeButtonRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -45,6 +50,9 @@ export const ImageModal: React.FC<ImageModalProps> = ({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={current.caption || 'Product image preview'}
       className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex flex-col items-center justify-center p-3 sm:p-6"
       onClick={onClose}
     >
@@ -62,6 +70,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
           )}
         </div>
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
           className="p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors"

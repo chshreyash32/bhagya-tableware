@@ -1,8 +1,15 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import { buildWhatsAppLink } from '../data/products';
 
 export const FloatingWhatsApp: React.FC = () => {
+  const { pathname } = useLocation();
+
+  if (pathname === '/contact') {
+    return null;
+  }
+
   return (
     <a
       href={buildWhatsAppLink()}

@@ -79,7 +79,7 @@ export const Products: React.FC<ProductsPageProps> = ({ categorySlug }) => {
         <div className="bg-white rounded-2xl border border-forest/10 p-4 sm:p-6 mb-5 shadow-subtle">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="md:col-span-8">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-leaf">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-leaf-dark">
                 BHAGYA Tableware Catalogue
               </span>
               <h1 className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-forest-dark mt-0.5">
@@ -88,7 +88,7 @@ export const Products: React.FC<ProductsPageProps> = ({ categorySlug }) => {
               <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed max-w-2xl">
                 {activeCategory
                   ? activeCategory.description
-                  : 'Explore our complete collection of traditional biodegradable Indian leaf plates (Vistarakulu), brown & white board buff plates, sitting plates, cups, bowls, and raw forest leaves. Select any product for direct WhatsApp enquiry.'}
+                  : 'Explore our complete collection of traditional biodegradable Indian leaf plates (Vistaraku), brown & white board buff plates, sitting plates, cups, bowls, and raw forest leaves. Select any product for direct WhatsApp enquiry.'}
               </p>
             </div>
             <div className="md:col-span-4 flex justify-center md:justify-end">

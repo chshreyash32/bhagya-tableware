@@ -54,6 +54,30 @@ export const ProductDetails: React.FC = () => {
     }
   }, [productId, product]);
 
+  useEffect(() => {
+    if (!product) return;
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'product-json-ld';
+    script.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      description: product.description,
+      category: product.categoryName,
+      image: `https://bhagyaecoware.com${product.image}`,
+      brand: {
+        '@type': 'Brand',
+        name: 'BHAGYA Nature-Friendly Tableware',
+      },
+      material: 'Natural Forest Leaf',
+    });
+    document.head.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, [product]);
+
   const handleSelectSize = (sz: string) => {
     setSelectedSize(sz);
     if (sz.toLowerCase().includes('bowl') && product?.gallery && product.gallery.length > 1) {
@@ -214,7 +238,7 @@ export const ProductDetails: React.FC = () => {
                 <div>
                   <Link
                     to={`/products/${product.categorySlug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-leaf hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-leaf-dark hover:underline"
                   >
                     <Leaf className="w-3.5 h-3.5" />
                     <span>{product.categoryName}</span>
@@ -274,7 +298,7 @@ export const ProductDetails: React.FC = () => {
                       <span className="text-xs font-bold uppercase tracking-wider text-forest-dark">
                         Select Required Size / Type:
                       </span>
-                      <span className="text-[11px] font-semibold text-leaf bg-leaf/10 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[11px] font-semibold text-leaf-dark bg-leaf/10 px-2.5 py-0.5 rounded-full">
                         {product.availableSizes.length} Sizes
                       </span>
                     </div>
@@ -333,8 +357,7 @@ export const ProductDetails: React.FC = () => {
               {/* Enquiry Action Box — NO PRICES, WHATSAPP ONLY */}
               <div className="bg-cream rounded-2xl border border-forest/15 p-4 sm:p-5 space-y-3">
                 <p className="text-xs font-medium text-stone-600">
-                  Direct wholesale & retail enquiry from BHAGYA Nature-Friendly Tableware,
-                  Nizamabad, Telangana:
+                  Direct wholesale &amp; bulk enquiry with BHAGYA Nature-Friendly Tableware:
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-2.5">

@@ -36,7 +36,7 @@ export const CATEGORIES: Category[] = [
     id: 'sitting-plates',
     name: 'Sitting Plates',
     slug: 'sitting-plates',
-    shortDescription: 'Traditional broad dining vistarakulu for floor and table seating.',
+    shortDescription: 'Traditional broad dining leaf plates (Vistaraku) for floor and table seating.',
     description:
       'Classic Telugu & South Indian sitting dining plates (Pankthi Bhojanam). Crafted by traditional artisans using neem/bamboo splints (Pulla Kuttu) or reinforced with uniform machine stitching.',
     image: '/leaf-opt/14-inch-sitting.webp',

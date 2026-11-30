@@ -42,7 +42,7 @@ export const Home: React.FC = () => {
     {
       icon: Leaf,
       title: 'Nature-Friendly Tableware',
-      desc: 'Crafted from authentic broad forest leaves (Vistarakulu) — biodegradable and earth-friendly.',
+      desc: 'Crafted from authentic broad forest leaves — biodegradable and earth-friendly natural leaf plates.',
     },
     {
       icon: HeartHandshake,
@@ -94,18 +94,16 @@ export const Home: React.FC = () => {
               <img
                 src="/leaf-opt/bhagya-logo-hero.webp"
                 alt="BHAGYA Nature-Friendly Tableware Official Logo"
+                width={720}
+                height={1073}
+                fetchPriority="high"
                 className="w-44 sm:w-56 md:w-64 lg:w-72 h-auto object-contain select-none drop-shadow-[0_12px_24px_rgba(24,61,43,0.12)]"
               />
             </div>
 
             {/* Brand Introduction & Story */}
             <div className="md:col-span-7 text-center md:text-left space-y-3 sm:space-y-4">
-              <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-widest text-forest bg-leaf/15 px-3 py-1 rounded-full">
-                <Leaf className="w-3.5 h-3.5 text-forest" />
-                <span>Traditional Vistarakulu • Nizamabad, Telangana</span>
-              </span>
-
-              <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-forest-dark leading-tight">
+              <h1 className="font-heading font-extrabold text-[1.625rem] sm:text-3xl lg:text-4xl text-forest-dark leading-tight">
                 BHAGYA Nature-Friendly Tableware
               </h1>
 
@@ -113,16 +111,25 @@ export const Home: React.FC = () => {
                 Leading Manufacturer &amp; Wholesaler of Premium Eco-Friendly Leaf Products
               </h2>
 
-              <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-2xl mx-auto md:mx-0">
-                BHAGYA specializes in manufacturing and supplying premium natural leaf plates (Vistaraku), cups, bowls,
-                and raw leaf materials. We supply raw leaves to manufacturers for making leaf plates, as well as large
-                leaves used for wrapping and packing food items such as biryani, meals, and tiffins.
-              </p>
+              <div className="space-y-3 text-[15px] sm:text-base text-stone-700 leading-relaxed text-left max-w-2xl mx-auto md:mx-0">
+                <p>
+                  We are a leading manufacturer, wholesaler and bulk supplier of premium natural
+                  leaf products, offering a diverse range of traditional leaf plates (Vistaraku),
+                  cups, bowls and raw leaf materials.
+                </p>
 
-              <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-2xl mx-auto md:mx-0">
-                With a commitment to quality, traditional craftsmanship, and sustainability, we provide
-                nature-friendly alternatives to plastic for a cleaner and greener future.
-              </p>
+                <p>
+                  From ready-to-use leaf tableware to bulk raw leaf supplies for manufacturers, we
+                  serve distributors, wholesalers, food service businesses, hotels, restaurants and
+                  catering industries. We also supply large natural leaves traditionally used for
+                  wrapping, serving and packaging food items such as biryani, meals and tiffins.
+                </p>
+
+                <p>
+                  With a commitment to quality, traditional craftsmanship, and sustainability, we
+                  provide nature-friendly alternatives to plastic for a cleaner and greener future.
+                </p>
+              </div>
 
               {/* Subtle Brand Pillars */}
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-0.5 text-xs font-semibold text-forest-dark">
@@ -176,7 +183,7 @@ export const Home: React.FC = () => {
       <section className="bg-white border-b border-forest/10 px-3 sm:px-6 py-2.5 sm:py-3">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
           <div className="flex-1">
-            <SearchBar placeholder="Search Vistarakulu, 12 Inch Buff, Pulla Kuttu, Raw Leaf..." />
+            <SearchBar placeholder="Search Vistaraku, 12 Inch Buff, Pulla Kuttu, Raw Leaf..." />
           </div>
           <p className="hidden md:block text-xs font-medium text-forest/75 shrink-0">
             Traditional Biodegradable Tableware • Direct WhatsApp Enquiry
@@ -197,8 +204,8 @@ export const Home: React.FC = () => {
         className="max-w-7xl mx-auto px-3 sm:px-6 py-8 sm:py-12 md:py-14 scroll-mt-20"
       >
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-leaf block">
-            BHAGYA Catalogue • Vistarakulu
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-leaf-dark block">
+            BHAGYA Catalogue • Natural Leaf Plates
           </span>
           <h2 className="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-forest-dark leading-tight mt-1">
             Our Featured Products
@@ -241,6 +248,8 @@ export const Home: React.FC = () => {
                 srcSet="/leaf-opt/bhagya-amma.webp 1200w, /leaf-opt/bhagya-amma-hd.webp 1800w"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
                 alt="Real Bhagya Amma handcrafting traditional natural leaf plates"
+                width={1200}
+                height={2131}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-72 sm:h-80 md:h-96 lg:h-[440px] object-cover [object-position:center_36%] rounded-xl sm:rounded-2xl shadow-sm"
@@ -248,6 +257,8 @@ export const Home: React.FC = () => {
               <img
                 src="/leaf-opt/bhagya-logo-hero.webp"
                 alt="BHAGYA Nature-Friendly Tableware Heritage Logo"
+                width={720}
+                height={1073}
                 loading="lazy"
                 className="mt-3 sm:mt-4 w-32 sm:w-40 lg:w-44 h-auto object-contain select-none"
               />
@@ -255,7 +266,7 @@ export const Home: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7 space-y-4 pt-1 sm:pt-2 lg:pt-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-leaf">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-leaf-dark">
               <Leaf className="w-3.5 h-3.5" />
               About BHAGYA
             </span>
@@ -264,13 +275,12 @@ export const Home: React.FC = () => {
             </h2>
             <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
               <strong>BHAGYA Nature-Friendly Tableware</strong> was inspired by a loving
-              grandmother named Bhagya, who spent her days crafting traditional leaf plates
-              (<em>Vistarakulu / Vistaraku / Vistrakulu</em>) with care and devotion. Her hands
-              turned simple forest leaves into biodegradable plates carrying the warmth of
+              grandmother named Bhagya, who spent her days crafting traditional natural leaf plates
+              (<em>Vistaraku</em>) with care and devotion. Her hands turned simple forest leaves into biodegradable plates carrying the warmth of
               tradition and the wisdom of nature.
             </p>
             <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-              Based in Nizamabad, Telangana, we supply authentic brown board buff plates, white
+              As a manufacturer and wholesaler, we supply authentic brown board buff plates, white
               board buff plates, traditional sitting plates (Pulla Kuttu and Machine Stitching),
               cups, bowls, and raw forest leaves for weddings, temples, caterers, and families.
             </p>
@@ -299,7 +309,7 @@ export const Home: React.FC = () => {
       <section className="py-8 sm:py-12 md:py-14 px-3 sm:px-6 bg-cream">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-leaf">
+            <span className="text-xs font-bold uppercase tracking-widest text-leaf-dark">
               The BHAGYA Promise
             </span>
             <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-forest-dark mt-1">
@@ -351,8 +361,8 @@ export const Home: React.FC = () => {
                 Need Leaf Plates for Your Function or Business?
               </h2>
               <p className="text-sm text-cream/85 leading-relaxed">
-                Contact BHAGYA Nature-Friendly Tableware in Nizamabad, Telangana directly via
-                WhatsApp or phone for product availability, custom quantities, and quotations.
+                Contact BHAGYA Nature-Friendly Tableware directly via WhatsApp or phone for product
+                availability, bulk orders, custom quantities, and quotations.
               </p>
               <div className="flex items-start gap-2 text-xs sm:text-sm text-cream/80 pt-1">
                 <MapPin className="w-4 h-4 text-leaf-light shrink-0 mt-0.5" />

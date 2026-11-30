@@ -1,14 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, Menu, X, Phone, ChevronRight, MessageCircle } from 'lucide-react';
 import { SearchBar } from './SearchBar';
 import { CATEGORIES } from '../data/categories';
-import { WHATSAPP_DISPLAY, PHONE_DISPLAY, buildWhatsAppLink } from '../data/products';
+import { PHONE_DISPLAY, buildWhatsAppLink } from '../data/products';
 
 export const Header: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    if (!isMenuOpen && !isSearchOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMenuOpen(false);
+        setIsSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen, isSearchOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
 
   const navLinks = [
     { label: 'Home', path: '/' },
@@ -23,67 +42,41 @@ export const Header: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-forest/10 shadow-xs">
-        {/* Top utility bar on desktop */}
-        <div className="hidden md:block bg-forest-dark text-cream text-xs py-1.5 px-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <span className="font-medium tracking-wide">
-              Traditional Indian Leaf Tableware (Vistarakulu) • Nizamabad, Telangana
-            </span>
-            <div className="flex items-center gap-6">
-              <a
-                href={`tel:${PHONE_DISPLAY}`}
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-leaf-light" />
-                <span>+91 {PHONE_DISPLAY}</span>
-              </a>
-              <a
-                href={buildWhatsAppLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
         {/* Main Header Container */}
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
-          <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
+          <div className="flex items-center justify-between h-14 sm:h-16 lg:h-20 gap-2 sm:gap-3">
             {/* Left: BHAGYA Original Logo */}
             <Link
               to="/"
-              className="flex items-center gap-2.5 sm:gap-3 py-1 group shrink-0"
+              className="flex items-center gap-2 sm:gap-3 py-1 group min-w-0"
               aria-label="BHAGYA Nature-Friendly Tableware Home"
             >
               <img
                 src="/leaf-opt/bhagya-logo-hero.webp"
                 alt="BHAGYA Nature-Friendly Tableware"
-                className="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform group-hover:scale-[1.02]"
-                style={{ aspectRatio: 'auto' }}
+                width={720}
+                height={1073}
+                className="h-10 sm:h-12 lg:h-14 w-auto object-contain shrink-0 transition-transform group-hover:scale-[1.02]"
               />
-              <div className="flex flex-col">
+              <div className="flex flex-col min-w-0">
                 <span className="font-heading font-extrabold text-base sm:text-xl tracking-tight text-forest-dark group-hover:text-forest leading-none">
                   BHAGYA
                 </span>
-                <span className="text-[10px] sm:text-xs font-semibold text-leaf-dark uppercase tracking-widest leading-tight mt-0.5">
+                <span className="text-[8.5px] min-[360px]:text-[9px] sm:text-xs font-semibold text-leaf-dark uppercase tracking-wider sm:tracking-widest leading-tight mt-0.5 truncate">
                   Nature-Friendly Tableware
                 </span>
               </div>
             </Link>
 
             {/* Desktop Center Navigation */}
-            <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-forest-dark">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-forest-dark shrink-0">
               {navLinks.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`transition-colors py-1 relative ${
+                    className={`transition-colors py-1 relative whitespace-nowrap ${
                       isActive
                         ? 'text-forest font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-forest'
                         : 'hover:text-forest'
@@ -96,7 +89,7 @@ export const Header: React.FC = () => {
             </nav>
 
             {/* Right Icons: Search, WhatsApp, Menu */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
               {/* Search Toggle Button */}
               <button
                 type="button"
@@ -115,9 +108,9 @@ export const Header: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Enquire on WhatsApp"
-                className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba57] text-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xs active:scale-95 transition-all"
+                className="inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#20ba57] text-white p-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xs active:scale-95 transition-all"
               >
-                <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+                <MessageCircle className="w-5 h-5 sm:w-4 sm:h-4 fill-white text-[#25D366]" />
                 <span className="hidden sm:inline">WhatsApp</span>
               </a>
 
@@ -144,7 +137,12 @@ export const Header: React.FC = () => {
 
       {/* Mobile Sidebar / Drawer */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+        >
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
@@ -160,19 +158,21 @@ export const Header: React.FC = () => {
                   <img
                     src="/leaf-opt/bhagya-logo-hero.webp"
                     alt="BHAGYA"
+                    width={720}
+                    height={1073}
                     className="h-10 w-auto object-contain"
                   />
                   <div className="flex flex-col">
                     <span className="font-heading font-bold text-forest-dark text-sm">BHAGYA</span>
-                    <span className="text-[9px] text-leaf uppercase tracking-wider">
-                      Nature-Friendly
+                    <span className="text-[9px] font-semibold text-leaf-dark uppercase tracking-wider">
+                      Nature-Friendly Tableware
                     </span>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={closeMenu}
-                  className="p-2 rounded-full text-stone-500 hover:bg-stone-100"
+                  className="p-2 rounded-full text-stone-600 hover:bg-stone-100"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
@@ -186,7 +186,7 @@ export const Header: React.FC = () => {
 
               {/* Product Categories Section */}
               <div className="p-4 border-b border-stone-100 bg-cream/40">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-forest/70 mb-2">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-forest-dark/80 mb-2">
                   Product Categories
                 </div>
                 <div className="space-y-1">
@@ -198,7 +198,7 @@ export const Header: React.FC = () => {
                       className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-forest-dark hover:bg-white hover:text-forest transition-colors"
                     >
                       <span className="truncate">{cat.name}</span>
-                      <span className="text-xs text-stone-400 bg-stone-100 px-2 py-0.5 rounded-full font-sans">
+                      <span className="text-xs text-stone-600 bg-stone-100 px-2 py-0.5 rounded-full font-sans">
                         {cat.itemCount}
                       </span>
                     </Link>
@@ -208,7 +208,7 @@ export const Header: React.FC = () => {
 
               {/* Navigation Links */}
               <div className="p-4 space-y-1">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-forest/70 mb-2">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-forest-dark/80 mb-2">
                   Navigation
                 </div>
                 {navLinks.map((item) => (
@@ -243,9 +243,6 @@ export const Header: React.FC = () => {
                 <Phone className="w-4 h-4 text-forest" />
                 <span>Call {PHONE_DISPLAY}</span>
               </a>
-              <p className="text-[10px] text-center text-stone-400 mt-2">
-                Nizamabad, Telangana, India
-              </p>
             </div>
           </div>
         </div>

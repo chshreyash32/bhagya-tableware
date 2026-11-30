@@ -51,7 +51,7 @@ export const MobileNavigation: React.FC = () => {
           href={buildWhatsAppLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center gap-1 text-[#1ca850] font-semibold"
+          className="flex flex-col items-center justify-center gap-1 text-[#15803d] font-semibold"
         >
           <div className="bg-[#25D366]/15 p-1 rounded-full">
             <MessageCircle className="w-5 h-5 fill-[#25D366] text-[#25D366]" />

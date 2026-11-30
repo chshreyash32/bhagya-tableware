@@ -1,12 +1,43 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Leaf, Heart, ShieldCheck, ArrowRight, MessageCircle, MapPin } from 'lucide-react';
+import {
+  Leaf,
+  Heart,
+  ShieldCheck,
+  ArrowRight,
+  MessageCircle,
+  MapPin,
+  Factory,
+  UtensilsCrossed,
+  CheckCircle2,
+} from 'lucide-react';
 import { buildWhatsAppLink } from '../data/products';
 
 export const About: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const rawMaterialCards = [
+    {
+      heading: 'Stitched Leaves for Manufacturers',
+      description:
+        'Premium, pre-stitched leaves (Vistaraku) supplied in bulk for leaf plate and bowl manufacturing.',
+      highlights: ['Uniform Size & Quality', 'Bulk Supply | Ready for Production'],
+      image: '/leaf-opt/trusted-raw-material-1.webp',
+      alt: 'Bulk bundled stitched leaves, warehouse stock, and circular stitched green Vistaraku sheets',
+      icon: Factory,
+    },
+    {
+      heading: 'Raw Leaves for Hotels & Tiffin Centers',
+      description:
+        'Large, fresh and durable natural leaves supplied for food wrapping, packing (biryani, meals, tiffins) and direct serving.',
+      highlights: ['Fresh & Food-Grade Leaves', 'Ideal for Wrapping, Packing & Serving'],
+      image: '/leaf-opt/trusted-raw-material-2.webp',
+      alt: 'Fresh natural leaf bundles alongside wrapped parcels, biryani, idli, and vada served on natural leaves',
+      icon: UtensilsCrossed,
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-cream">
@@ -34,6 +65,8 @@ export const About: React.FC = () => {
               <img
                 src="/leaf-opt/bhagya-logo-hero.webp"
                 alt="BHAGYA Nature-Friendly Tableware Official Logo"
+                width={720}
+                height={1073}
                 className="w-52 sm:w-60 h-auto object-contain"
               />
               <p className="text-xs font-medium text-forest/80 text-center mt-4">
@@ -42,7 +75,7 @@ export const About: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-leaf">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-leaf-dark">
                 <Heart className="w-3.5 h-3.5" />
                 Our Heritage Story
               </span>
@@ -58,18 +91,91 @@ export const About: React.FC = () => {
                 of her story, handmade with heart."
               </blockquote>
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-                In Indian households and festive gatherings, serving food on natural broad leaves —
-                known affectionately as <strong>Vistarakulu</strong>, <strong>Vistaraku</strong>, or{' '}
-                <strong>Vistrakulu</strong> — has always represented purity, hospitality, and deep
-                respect for nature.
+                In Indian households and festive gatherings, serving food on natural broad leaf
+                plates (<strong>Vistaraku</strong>) has always represented purity, hospitality, and
+                deep respect for nature.
               </p>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Raw Material Supply Section */}
+      <section className="bg-leaf-tint/55 border-y border-forest/10 py-10 sm:py-12 lg:py-14 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-3xl mb-6 sm:mb-8">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-forest">
+              <Leaf className="w-3.5 h-3.5 shrink-0" />
+              <span>RAW MATERIAL SUPPLY</span>
+            </span>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-forest-dark mt-1.5 leading-tight">
+              Trusted Raw Materials for Businesses
+            </h2>
+            <p className="text-[15px] sm:text-base text-stone-700 mt-2.5 leading-relaxed">
+              We supply high-quality natural leaf materials to manufacturers, hotels, catering
+              services and tiffin centers.
+            </p>
+          </div>
+
+          <div className="space-y-5 sm:space-y-7">
+            {rawMaterialCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <article
+                  key={card.heading}
+                  className="bg-white rounded-2xl sm:rounded-3xl border border-forest/10 shadow-subtle overflow-hidden"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                    <div className="lg:col-span-6">
+                      <div className="aspect-[1672/941] w-full overflow-hidden bg-stone-50">
+                        <img
+                          src={card.image}
+                          alt={card.alt}
+                          width={1672}
+                          height={941}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-contain block"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 space-y-3 sm:space-y-3.5">
+                      <div className="flex items-start sm:items-center gap-3">
+                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-leaf-tint text-forest flex items-center justify-center shrink-0 border border-forest/10">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <h3 className="font-heading font-extrabold text-lg sm:text-xl md:text-2xl text-forest-dark leading-snug">
+                          {card.heading}
+                        </h3>
+                      </div>
+
+                      <p className="text-[15px] sm:text-base text-stone-700 leading-relaxed">
+                        {card.description}
+                      </p>
+
+                      <ul className="space-y-2 pt-0.5">
+                        {card.highlights.map((highlight) => (
+                          <li
+                            key={highlight}
+                            className="flex items-start gap-2.5 text-sm sm:text-[15px] font-medium text-forest-dark"
+                          >
+                            <CheckCircle2 className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-leaf shrink-0 mt-0.5" />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* What We Offer & Eco Mission */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div className="bg-white rounded-2xl p-6 border border-forest/10 shadow-subtle space-y-2.5">
             <div className="w-11 h-11 rounded-xl bg-leaf-tint text-forest flex items-center justify-center">
@@ -103,11 +209,12 @@ export const About: React.FC = () => {
               <MapPin className="w-5 h-5" />
             </div>
             <h3 className="font-heading font-bold text-lg text-forest-dark">
-              Serving from Nizamabad, Telangana
+              Business &amp; Wholesale Enquiries
             </h3>
             <p className="text-sm text-stone-600 leading-relaxed">
-              Located at 6-21-9/2, Dubba, Nizamabad, Telangana, we assist families, caterers,
-              function halls, and wholesale buyers through direct WhatsApp support.
+              Located at 6-21-9/2, Dubba, Nizamabad, Telangana, 503001, we assist families,
+              caterers, function halls, distributors, and wholesale buyers through direct WhatsApp
+              support.
             </p>
           </div>
         </div>
@@ -160,8 +267,8 @@ export const About: React.FC = () => {
               Explore Our Catalogue or Enquire Directly
             </h2>
             <p className="text-sm text-cream/80 max-w-xl">
-              Discover our traditional Vistarakulu range or reach out on WhatsApp for availability
-              and bulk quotations.
+              Discover our traditional natural leaf plate range or reach out on WhatsApp for
+              availability and bulk quotations.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3 shrink-0">

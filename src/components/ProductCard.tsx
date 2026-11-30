@@ -26,6 +26,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
           src={product.thumbnail}
           alt={`${product.name} - BHAGYA Nature-Friendly Tableware`}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
         />
 
@@ -54,7 +55,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
       <div className="p-2.5 sm:p-3.5 flex flex-col flex-1 justify-between gap-2.5">
         <div>
           {/* Category Label */}
-          <p className="text-[10px] sm:text-[11px] font-semibold text-leaf uppercase tracking-wider truncate">
+          <p className="text-[10px] sm:text-[11px] font-semibold text-leaf-dark uppercase tracking-wider truncate">
             {product.categoryName}
           </p>
 

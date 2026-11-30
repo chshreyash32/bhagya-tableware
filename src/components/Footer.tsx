@@ -29,8 +29,8 @@ export const Footer: React.FC = () => {
             </Link>
 
             <p className="text-sm text-stone-700 leading-relaxed max-w-sm">
-              Traditional biodegradable Indian leaf plates (Vistarakulu / Vistaraku / Vistrakulu),
-              cups, bowls, and raw forest leaves — handcrafted with heritage and care.
+              Traditional biodegradable Indian leaf plates (Vistaraku), cups, bowls, and raw forest
+              leaves — handcrafted with heritage and care.
             </p>
 
             <p className="font-heading text-xs font-semibold text-forest italic flex items-center gap-1.5">
@@ -132,12 +132,9 @@ export const Footer: React.FC = () => {
 
       {/* Bottom Forest Green Bar */}
       <div className="bg-forest-dark text-cream/80 py-4 px-4 sm:px-6 text-xs">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+        <div className="max-w-7xl mx-auto flex items-center justify-center text-center">
           <p>
             © {new Date().getFullYear()} <strong className="text-white">BHAGYA NATURE-FRIENDLY TABLEWARE</strong>. All rights reserved.
-          </p>
-          <p className="text-cream/60">
-            Biodegradable Leaf Plates (Vistarakulu) • Nizamabad, Telangana
           </p>
         </div>
       </div>
