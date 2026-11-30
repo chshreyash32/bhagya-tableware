@@ -151,11 +151,10 @@ export const PRODUCTS: Product[] = [
       'Ideal for hot curries, gravies, and buffet dining',
       'Hygienic finish for upscale events and caterers',
     ],
-    image: '/leaf-opt/12-inch-buff.webp',
-    thumbnail: '/leaf-opt/12-inch-buff-thumb.webp',
+    image: '/leaf-opt/sri-2645.webp',
+    thumbnail: '/leaf-opt/sri-2645-thumb.webp',
     gallery: [
-      '/leaf-opt/12-inch-buff.webp',
-      '/leaf-opt/sri-2641.webp',
+      '/leaf-opt/sri-2645.webp',
     ],
     featuredOnHome: false,
   },
@@ -199,11 +198,10 @@ export const PRODUCTS: Product[] = [
       'Smooth, uniform rim finish',
       'Bulk availability for caterers and event organizers',
     ],
-    image: '/leaf-opt/14-inch-buff.webp',
-    thumbnail: '/leaf-opt/14-inch-buff-thumb.webp',
+    image: '/leaf-opt/sri-2645.webp',
+    thumbnail: '/leaf-opt/sri-2645-thumb.webp',
     gallery: [
-      '/leaf-opt/14-inch-buff.webp',
-      '/leaf-opt/sri-2641.webp',
+      '/leaf-opt/sri-2645.webp',
     ],
     featuredOnHome: false,
   },
@@ -275,10 +273,10 @@ export const PRODUCTS: Product[] = [
       'Clean white board base for superior presentation',
       'Ideal for wedding feasts and VIP dining',
     ],
-    image: '/leaf-opt/16-inch-white-buff.webp',
-    thumbnail: '/leaf-opt/16-inch-white-buff-thumb.webp',
+    image: '/leaf-opt/new-16-inch-white-buff-machine-stitching.webp',
+    thumbnail: '/leaf-opt/new-16-inch-white-buff-machine-stitching-thumb.webp',
     gallery: [
-      '/leaf-opt/16-inch-white-buff.webp',
+      '/leaf-opt/new-16-inch-white-buff-machine-stitching.webp',
       '/leaf-opt/sri-2649.webp',
     ],
     featuredOnHome: true,
@@ -299,10 +297,10 @@ export const PRODUCTS: Product[] = [
       'Heavy-gauge white board ensures unwavering stability',
       'Authentic traditional presentation with modern hygiene',
     ],
-    image: '/leaf-opt/18-inch-white-buff.webp',
-    thumbnail: '/leaf-opt/18-inch-white-buff-thumb.webp',
+    image: '/leaf-opt/new-18-inch-white-buff-machine-stitching.webp',
+    thumbnail: '/leaf-opt/new-18-inch-white-buff-machine-stitching-thumb.webp',
     gallery: [
-      '/leaf-opt/18-inch-white-buff.webp',
+      '/leaf-opt/new-18-inch-white-buff-machine-stitching.webp',
       '/leaf-opt/sri-2649.webp',
     ],
     featuredOnHome: false,
@@ -331,7 +329,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/12-inch-buff-thumb.webp',
     gallery: [
       '/leaf-opt/12-inch-buff.webp',
-      '/leaf-opt/sri-2645.webp',
     ],
     featuredOnHome: false,
   },
@@ -355,7 +352,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/14-inch-sitting-thumb.webp',
     gallery: [
       '/leaf-opt/14-inch-sitting.webp',
-      '/leaf-opt/siali-leaves-emerge-as-alternative-to-plastic-750x375.webp',
     ],
     featuredOnHome: true,
   },
@@ -379,7 +375,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/14-inch-sitting-thumb.webp',
     gallery: [
       '/leaf-opt/14-inch-sitting.webp',
-      '/leaf-opt/hq720.webp',
     ],
     featuredOnHome: false,
   },
@@ -403,7 +398,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/14-inch-sitting-thumb.webp',
     gallery: [
       '/leaf-opt/14-inch-sitting.webp',
-      '/leaf-opt/story-photos-default-21.webp',
     ],
     featuredOnHome: false,
   },
@@ -427,7 +421,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/16-inch-sitting-thumb.webp',
     gallery: [
       '/leaf-opt/16-inch-sitting.webp',
-      '/leaf-opt/siali-leaves-emerge-as-alternative-to-plastic-750x375.webp',
     ],
     featuredOnHome: true,
   },
@@ -451,7 +444,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/16-inch-drm-thumb.webp',
     gallery: [
       '/leaf-opt/16-inch-drm.webp',
-      '/leaf-opt/hq720.webp',
     ],
     featuredOnHome: true,
   },
@@ -475,7 +467,6 @@ export const PRODUCTS: Product[] = [
     thumbnail: '/leaf-opt/18-inch-buff-drm-thumb.webp',
     gallery: [
       '/leaf-opt/18-inch-buff-drm.webp',
-      '/leaf-opt/sri-2639.webp',
     ],
     featuredOnHome: false,
   },

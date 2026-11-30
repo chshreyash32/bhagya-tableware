@@ -1,6 +1,6 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Info, Filter, MessageCircle } from 'lucide-react';
+import { ChevronRight, Info, MessageCircle } from 'lucide-react';
 import { CategoryNavigation } from '../components/CategoryNavigation';
 import { SearchBar } from '../components/SearchBar';
 import { ProductGrid } from '../components/ProductGrid';
@@ -12,11 +12,7 @@ interface ProductsPageProps {
 }
 
 export const Products: React.FC<ProductsPageProps> = ({ categorySlug }) => {
-  const [stitchFilter, setStitchFilter] = useState<string>('All');
-
-  // Reset stitching filter when category changes
   useEffect(() => {
-    setStitchFilter('All');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [categorySlug]);
 
@@ -29,19 +25,6 @@ export const Products: React.FC<ProductsPageProps> = ({ categorySlug }) => {
     if (!categorySlug) return PRODUCTS;
     return PRODUCTS.filter((p) => p.categorySlug === categorySlug);
   }, [categorySlug]);
-
-  const availableStitchTypes = useMemo(() => {
-    const types = new Set<string>();
-    categoryProducts.forEach((p) => {
-      if (p.stitchingType) types.add(p.stitchingType);
-    });
-    return ['All', ...Array.from(types)];
-  }, [categoryProducts]);
-
-  const filteredProducts = useMemo(() => {
-    if (stitchFilter === 'All') return categoryProducts;
-    return categoryProducts.filter((p) => p.stitchingType === stitchFilter);
-  }, [categoryProducts, stitchFilter]);
 
   return (
     <div className="min-h-screen bg-cream">
@@ -76,7 +59,7 @@ export const Products: React.FC<ProductsPageProps> = ({ categorySlug }) => {
         </nav>
 
         {/* Category / Catalogue Header Banner */}
-        <div className="bg-white rounded-2xl border border-forest/10 p-4 sm:p-6 mb-5 shadow-subtle">
+        <div className="bg-white rounded-2xl border border-forest/10 p-4 sm:p-6 mb-4 sm:mb-5 shadow-subtle">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="md:col-span-8">
               <span className="text-[11px] font-bold uppercase tracking-widest text-leaf-dark">
@@ -111,40 +94,16 @@ export const Products: React.FC<ProductsPageProps> = ({ categorySlug }) => {
           )}
         </div>
 
-        {/* Stitching / Type Filter Bar */}
-        {availableStitchTypes.length > 2 && (
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3">
-            <div className="inline-flex items-center gap-1 text-xs font-semibold text-stone-500 shrink-0 mr-1">
-              <Filter className="w-3.5 h-3.5 text-forest" />
-              <span>Filter:</span>
-            </div>
-            {availableStitchTypes.map((type) => (
-              <button
-                key={type}
-                type="button"
-                onClick={() => setStitchFilter(type)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all border ${
-                  stitchFilter === type
-                    ? 'bg-forest text-white border-forest shadow-xs'
-                    : 'bg-white text-forest-dark border-stone-200 hover:border-forest/30'
-                }`}
-              >
-                {type}
-              </button>
-            ))}
-          </div>
-        )}
-
         {/* Result Count */}
         <div className="flex items-center justify-between mb-3">
           <p className="text-xs sm:text-sm font-medium text-stone-600">
-            Showing <strong className="text-forest-dark">{filteredProducts.length}</strong>{' '}
-            {filteredProducts.length === 1 ? 'product' : 'products'}
+            Showing <strong className="text-forest-dark">{categoryProducts.length}</strong>{' '}
+            {categoryProducts.length === 1 ? 'product' : 'products'}
           </p>
         </div>
 
         {/* Amazon-Style Product Grid */}
-        <ProductGrid products={filteredProducts} />
+        <ProductGrid products={categoryProducts} />
 
         {/* Bottom Category WhatsApp CTA */}
         <div className="mt-10 bg-leaf-tint/70 border border-forest/15 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

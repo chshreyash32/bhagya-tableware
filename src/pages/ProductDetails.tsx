@@ -45,7 +45,6 @@ export const ProductDetails: React.FC = () => {
         setSelectedSize('6 Inch Big Cups');
       } else if (productId === '6-inch-big-bowl') {
         setSelectedSize('6 Inch Big Bowl');
-        setActiveImageIndex(1); // Show bowl photo in gallery
       } else {
         setSelectedSize(product.availableSizes[0]);
       }
@@ -80,11 +79,7 @@ export const ProductDetails: React.FC = () => {
 
   const handleSelectSize = (sz: string) => {
     setSelectedSize(sz);
-    if (sz.toLowerCase().includes('bowl') && product?.gallery && product.gallery.length > 1) {
-      setActiveImageIndex(1); // Automatically switch to bowl image in gallery
-    } else {
-      setActiveImageIndex(0); // Switch to cup image
-    }
+    setActiveImageIndex(0);
   };
 
   if (!product) {
