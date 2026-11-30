@@ -62,9 +62,9 @@ export const ImageModal: React.FC<ImageModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-xs sm:text-sm font-medium text-white/80">
-          {currentIndex + 1} / {items.length}
+          {items.length > 1 && <span>{currentIndex + 1} / {items.length}</span>}
           {current.category && (
-            <span className="ml-2 px-2 py-0.5 rounded-full bg-white/15 text-xs">
+            <span className={`${items.length > 1 ? 'ml-2 ' : ''}px-2 py-0.5 rounded-full bg-white/15 text-xs`}>
               {current.category}
             </span>
           )}
